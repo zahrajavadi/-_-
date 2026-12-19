@@ -31,7 +31,7 @@
 - انتشار خودکار GitHub Pages در `.github/workflows/pages.yml`
 
 ## کارهای باقی‌مانده برای فعال‌سازی واقعی
-1. در Supabase از بخش Authentication > Providers، ورود Phone را فعال و یک SMS Provider معتبر متصل کنید. طبق مستندات فعلی Supabase، برای ارسال OTP واقعی باید ارائه‌دهنده پیامک مانند Twilio، Vonage، MessageBird یا Textlocal تنظیم شود.
+1. در Supabase از بخش Authentication > Users، حساب مدیر را با شماره +989365933791 و یک رمز قوی ایجاد کنید و شماره را به‌عنوان تأییدشده علامت بزنید. ورود با رمز عبور از signInWithPassword انجام می‌شود و سرویس پیامکی لازم نیست. طبق مستندات فعلی Supabase، برای ورود با شماره و رمز عبور، حساب مدیر باید یک‌بار در Supabase Authentication ساخته شود؛ نیازی به ارائه‌دهنده پیامک نیست.
 2. در Supabase، آدرس سایت GitHub Pages را به فهرست مجاز URLها اضافه کنید.
 3. پس از اجرای GitHub Actions، سایت را با آدرس Pages باز کنید.
 4. یک جلسه آزمایشی بسازید و با لینک دانش‌آموز ثبت آزمایشی انجام دهید.
