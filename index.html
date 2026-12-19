@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153b35"><title>حضور و غیاب هوشمند</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
+  <script src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="brand">حضور و غیاب هوشمند</div><div class="sub">ثبت سریع حضور کلاس، بدون نصب برنامه</div></header>
+<main>
+  <section id="studentView" class="panel hidden">
+    <h1>ثبت حضور دانش‌آموز</h1><p id="studentSession" class="muted">لطفاً اطلاعات خود را وارد کنید.</p>
+    <form id="attendanceForm">
+      <label>نام<input name="first_name" autocomplete="given-name" required minlength="2"></label>
+      <label>نام خانوادگی<input name="last_name" autocomplete="family-name" required minlength="2"></label>
+      <label>شماره موبایل<input name="phone" inputmode="tel" placeholder="09xxxxxxxxx" required></label>
+      <label>کد ملی<input name="national_id" inputmode="numeric" maxlength="10" required></label>
+      <button class="primary" type="submit">ثبت حضور</button>
+    </form><p id="studentMsg" class="message" aria-live="polite"></p>
+  </section>
+
+  <section id="loginView" class="panel hidden">
+    <h1>ورود معلم</h1><p class="muted">ورود امن با کد یک‌بارمصرف پیامکی</p>
+    <form id="phoneForm"><label>شماره موبایل مدیر<input id="adminPhone" inputmode="tel" value="+989365933791" required></label><button class="primary">ارسال کد تأیید</button></form>
+    <form id="otpForm" class="hidden"><label>کد پیامک‌شده<input id="otpCode" inputmode="numeric" maxlength="6" required></label><button class="primary">تأیید و ورود</button></form>
+    <p id="loginMsg" class="message" aria-live="polite"></p>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <nav class="iconnav" aria-label="منوی مدیریت">
+      <button data-tab="create" title="جلسه جدید">＋</button><button data-tab="sessions" title="جلسه‌ها">▤</button><button data-tab="report" title="گزارش">▥</button><button id="logoutBtn" title="خروج">⇥</button>
+    </nav>
+    <section id="createTab" class="panel">
+      <h1>ساخت جلسه جدید</h1>
+      <form id="sessionForm">
+        <label>عنوان جلسه<input name="title" placeholder="مثلاً جلسه هفتم"></label>
+        <label>نام مدرسه<input name="school_name"></label>
+        <label>کلاس<input name="class_name" required></label>
+        <label>درس<input name="subject_name"></label>
+        <div class="grid2"><label>شروع حضور<input name="starts_at" type="datetime-local" required></label><label>پایان حضور عادی<input name="normal_until" type="datetime-local" required></label><label>بسته‌شدن لینک<input name="closes_at" type="datetime-local" required></label></div>
+        <button class="primary">ایجاد لینک حضور</button>
+      </form><div id="newLink" class="message"></div>
+    </section>
+    <section id="sessionsTab" class="panel hidden"><h1>جلسه‌های قبلی</h1><div id="sessionsList"></div></section>
+    <section id="reportTab" class="panel hidden"><h1>گزارش حضور</h1><div id="reportContent" class="muted">از فهرست جلسه‌ها یک جلسه را انتخاب کنید.</div></section>
+    <p id="adminMsg" class="message"></p>
+  </section>
+  <section id="homeView" class="panel"><h1>سامانه حضور و غیاب</h1><p class="muted">برای ورود به پنل مدیریت، دکمه زیر را بزنید.</p><button id="openLogin" class="primary">ورود معلم</button></section>
+</main>
+<footer>سامانه مستقل حضور و غیاب هوشمند</footer>
+</body></html>
