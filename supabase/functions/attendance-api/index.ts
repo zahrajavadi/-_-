@@ -34,7 +34,7 @@ Deno.serve(async(req)=>{
   if(action==="submit"){
    const {data:s}=await db.from("attendance_sessions").select("*").eq("link_token_hash",await hash(String(b.token||""))).maybeSingle();
    if(!s)return out({error:"لینک حضور معتبر نیست."},404);
-   const now=new Date();if(now<new Date(s.starts_at)||now>new Date(s.closes_at))return out({error:"زمان ثبت حضور فعال نیست یا به پایان رسیده است."},403);
+   const now=new Date();if(now<new Date(s.starts_at))return out({error:"زمان ثبت حضور هنوز شروع نشده است."},403);if(now>new Date(s.closes_at))return out({error:"شما با تأخیر وارد شدید و مهلت ثبت حضور به پایان رسیده است؛ امکان ثبت حضور وجود ندارد."},403);
    const first=String(b.first_name||"").trim(),last=String(b.last_name||"").trim(),phone=String(b.phone||"").replace(/\D/g,""),nid=String(b.national_id||"").replace(/\D/g,"");
    if(first.length<2||last.length<2||!/^09\d{9}$/.test(phone)||!iranId(nid))return out({error:"اطلاعات واردشده معتبر نیست."},400);
    const status=now<=new Date(s.normal_until)?"present":"late";
