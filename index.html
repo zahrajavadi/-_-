@@ -39,7 +39,7 @@
         <label>نام مدرسه<input name="school_name"></label>
         <label>کلاس<input name="class_name" required></label>
         <label>درس<input name="subject_name"></label>
-        <div class="grid2"><label>شروع حضور<input name="starts_at" type="datetime-local" required></label><label>پایان حضور عادی<input name="normal_until" type="datetime-local" required></label><label>بسته‌شدن لینک<input name="closes_at" type="datetime-local" required></label></div>
+        <div class="grid2"><label>تاریخ شروع حضور (شمسی)<input name="starts_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۹" pattern="[۰-۹٠-٩0-9]{4}/[۰-۹٠-٩0-9]{1,2}/[۰-۹٠-٩0-9]{1,2}" required></label><label>ساعت شروع<input name="starts_time" type="time" required></label><label>تاریخ پایان حضور عادی (شمسی)<input name="normal_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۹" required></label><label>ساعت پایان حضور عادی<input name="normal_time" type="time" required></label><label>تاریخ بسته‌شدن لینک (شمسی)<input name="closes_date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۹" required></label><label>ساعت بسته‌شدن لینک<input name="closes_time" type="time" required></label></div>
         <button class="primary">ایجاد لینک حضور</button>
       </form><div id="newLink" class="message"></div>
     </section>
