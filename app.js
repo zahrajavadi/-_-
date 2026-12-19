@@ -27,7 +27,30 @@
   $("#logoutBtn").onclick=async()=>{await sb.auth.signOut();show("homeView");};
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["create","sessions","report"].forEach(t=>$("#"+t+"Tab").classList.toggle("hidden",t!==b.dataset.tab));if(b.dataset.tab==="sessions")loadSessions();});
   $("#attendanceForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const data=Object.fromEntries(f.entries());msg($("#studentMsg"),"در حال ثبت حضور…");try{const r=await api({action:"submit",token,...data});msg($("#studentMsg"),r.status==="late"?"حضور شما با وضعیت تأخیر ثبت شد.":"حضور شما با موفقیت ثبت شد.");e.target.reset();}catch(x){msg($("#studentMsg"),x.message,true);}};
-  $("#sessionForm").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());for(const k of ["starts_at","normal_until","closes_at"])f[k]=new Date(f[k]).toISOString();try{const r=await api({action:"create",...f});const link=location.origin+location.pathname+"?s="+encodeURIComponent(r.token);$("#newLink").innerHTML="لینک جلسه آماده است:<br><a id='copyLink' href='"+link+"'>"+link+"</a><br><button type='button' id='copyBtn'>کپی لینک</button>";$("#copyBtn").onclick=()=>navigator.clipboard.writeText(link);msg($("#adminMsg"),"جلسه ساخته شد.");e.target.reset();await loadSessions();}catch(x){msg($("#adminMsg"),x.message,true);}};
+  function jalaliDateTimeToIso(dateText,timeText){
+    const digits={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+    const clean=String(dateText||"").replace(/[۰-۹٠-٩]/g,c=>digits[c]).trim();
+    const m=clean.match(/^(\\d{4})[\\/-](\\d{1,2})[\\/-](\\d{1,2})$/);
+    const t=String(timeText||"").match(/^(\\d{2}):(\\d{2})$/);
+    if(!m||!t)throw new Error("تاریخ شمسی یا ساعت را به‌درستی وارد کنید.");
+    const jy=+m[1],jm=+m[2],jd=+m[3],hh=+t[1],mm=+t[2];
+    if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30)||hh>23||mm>59)throw new Error("تاریخ یا ساعت واردشده معتبر نیست.");
+    const fmt=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+    let found=null;
+    for(let y=jy+620;y<=jy+622&&!found;y++){
+      const days=new Date(Date.UTC(y+1,0,1))-new Date(Date.UTC(y,0,1));
+      for(let d=0;d<days;d++){
+        const date=new Date(Date.UTC(y,0,1+d,12));
+        const p=Object.fromEntries(fmt.formatToParts(date).filter(x=>x.type!=="literal").map(x=>[x.type,+x.value]));
+        if(p.year===jy&&p.month===jm&&p.day===jd){found=date;break;}
+      }
+    }
+    if(!found)throw new Error("این تاریخ شمسی معتبر نیست.");
+    const gy=found.getUTCFullYear(),gm=found.getUTCMonth(),gd=found.getUTCDate();
+    // Convert Tehran wall time (UTC+03:30) to an absolute ISO timestamp.
+    return new Date(Date.UTC(gy,gm,gd,hh-3,mm-30)).toISOString();
+  }
+  $("#sessionForm").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());try{f.starts_at=jalaliDateTimeToIso(f.starts_date,f.starts_time);f.normal_until=jalaliDateTimeToIso(f.normal_date,f.normal_time);f.closes_at=jalaliDateTimeToIso(f.closes_date,f.closes_time);delete f.starts_date;delete f.starts_time;delete f.normal_date;delete f.normal_time;delete f.closes_date;delete f.closes_time;const r=await api({action:"create",...f});const link=location.origin+location.pathname+"?s="+encodeURIComponent(r.token);$("#newLink").innerHTML="لینک جلسه آماده است:<br><a id='copyLink' href='"+link+"'>"+link+"</a><br><button type='button' id='copyBtn'>کپی لینک</button>";$("#copyBtn").onclick=()=>navigator.clipboard.writeText(link);msg($("#adminMsg"),"جلسه ساخته شد.");e.target.reset();await loadSessions();}catch(x){msg($("#adminMsg"),x.message,true);}};
   async function loadSessions(){try{const r=await api({action:"sessions"});$("#sessionsList").innerHTML="";r.sessions.forEach(s=>{const el=document.createElement("div");el.className="session";el.innerHTML="<b></b><br><span class='muted'></span><br><button>نمایش گزارش</button>";el.querySelector("b").textContent=s.title||s.class_name;el.querySelector("span").textContent=[s.school_name,s.class_name,s.subject_name,formatDateTime(s.starts_at)].filter(Boolean).join(" • ");el.querySelector("button").onclick=()=>loadReport(s.id);$("#sessionsList").append(el);});}catch(x){msg($("#adminMsg"),x.message,true);}}
   async function loadReport(id){try{const r=await api({action:"roster",session_id:id});const rows=r.records;const present=rows.filter(x=>x.status==="present").length,late=rows.filter(x=>x.status==="late").length;let html="<p>حاضر: "+present+" | تأخیر: "+late+" | غایب: در این نسخه فهرست اسمی دانش‌آموزان کلاس برای محاسبه غایبان تعریف نشده است.</p><table><thead><tr><th>نام و نام خانوادگی</th><th>وضعیت</th><th>زمان ثبت</th></tr></thead><tbody>";rows.forEach(x=>html+="<tr><td>"+escapeHtml(x.first_name+" "+x.last_name)+"</td><td>"+(x.status==="late"?"تأخیر":"حاضر")+"</td><td>"+formatDateTime(x.checked_in_at)+"</td></tr>");html+="</tbody></table><button id='pdfBtn' class='primary'>چاپ / ذخیره PDF</button>";$("#reportContent").innerHTML=html;$("#pdfBtn").onclick=()=>window.print();document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab==="report"&&b.click());}catch(x){msg($("#adminMsg"),x.message,true);}}
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
