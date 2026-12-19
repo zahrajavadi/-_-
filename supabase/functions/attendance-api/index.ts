@@ -5,6 +5,26 @@ const db = createClient(url, serviceKey, { auth: { persistSession: false } });
 const headers = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Content-Type":"application/json"};
 const out=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers});
 const hash=async(s:string)=>{const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(serviceKey),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const b=await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");};
+const b64=(bytes:Uint8Array)=>btoa(String.fromCharCode(...bytes));
+const unb64=(s:string)=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const encryptionKey=async()=>{
+ const raw=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(serviceKey));
+ return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+};
+const encryptNationalId=async(value:string)=>{
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await encryptionKey();
+ const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(value));
+ const packed=new Uint8Array(iv.length+encrypted.byteLength);packed.set(iv);packed.set(new Uint8Array(encrypted),iv.length);
+ return b64(packed);
+};
+const decryptNationalId=async(value:string)=>{
+ if(!value)return "";
+ const packed=unb64(value),iv=packed.slice(0,12),cipher=packed.slice(12);
+ const key=await encryptionKey();
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,cipher);
+ return new TextDecoder().decode(plain);
+};
 const iranId=(s:string)=>{if(!/^\d{10}$/.test(s)||/^([0-9])\1{9}$/.test(s))return false;const n=s.slice(0,9).split("").reduce((a,v,i)=>a+Number(v)*(10-i),0)%11;return Number(s[9])===(n<2?n:11-n);};
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers});
@@ -18,7 +38,7 @@ Deno.serve(async(req)=>{
    const first=String(b.first_name||"").trim(),last=String(b.last_name||"").trim(),phone=String(b.phone||"").replace(/\D/g,""),nid=String(b.national_id||"").replace(/\D/g,"");
    if(first.length<2||last.length<2||!/^09\d{9}$/.test(phone)||!iranId(nid))return out({error:"اطلاعات واردشده معتبر نیست."},400);
    const status=now<=new Date(s.normal_until)?"present":"late";
-   const {error}=await db.from("attendance_records").insert({session_id:s.id,first_name:first,last_name:last,phone,national_id_hash:await hash(nid),national_id_last4:nid.slice(-4),status,checked_in_at:now.toISOString()});
+   const {error}=await db.from("attendance_records").insert({session_id:s.id,first_name:first,last_name:last,phone,national_id_hash:await hash(nid),national_id_last4:nid.slice(-4),national_id_encrypted:await encryptNationalId(nid),status,checked_in_at:now.toISOString()});
    if(error?.code==="23505")return out({error:"حضور شما قبلاً ثبت شده است."},409);if(error)throw error;
    return out({ok:true,status,checked_in_at:now.toISOString()});
   }
@@ -39,7 +59,7 @@ Deno.serve(async(req)=>{
   }
   if(action==="roster"){
    const {data:s}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at").eq("id",b.session_id).eq("owner_email",email).maybeSingle();if(!s)return out({error:"جلسه پیدا نشد."},404);
-   const {data,error}=await db.from("attendance_records").select("first_name,last_name,status,checked_in_at").eq("session_id",s.id).order("checked_in_at");if(error)throw error;return out({session:s,records:data});
+   const {data,error}=await db.from("attendance_records").select("first_name,last_name,phone,national_id_encrypted,status,checked_in_at").eq("session_id",s.id).order("checked_in_at");if(error)throw error;const records=await Promise.all((data||[]).map(async row=>({first_name:row.first_name,last_name:row.last_name,phone:row.phone,national_id:await decryptNationalId(row.national_id_encrypted),status:row.status,checked_in_at:row.checked_in_at})));return out({session:s,records});
   }
   return out({error:"درخواست ناشناخته است."},400);
  }catch(e){return out({error:e instanceof Error?e.message:"خطای سرور"},400);}
