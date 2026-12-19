@@ -27,4 +27,4 @@ jobs:
         with:
           version: latest
       - name: Deploy attendance API
-        run: supabase functions deploy attendance-api --project-ref "$PROJECT_ID"
+        run: supabase functions deploy attendance-api --project-ref "$PROJECT_ID" --yes
