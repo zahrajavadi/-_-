@@ -23,19 +23,19 @@ Deno.serve(async(req)=>{
    return out({ok:true,status,checked_in_at:now.toISOString()});
   }
   const auth=(req.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");if(!auth)return out({error:"ابتدا وارد شوید."},401);
-  const {data:u,error:ue}=await db.auth.getUser(auth);if(ue||!u.user?.phone)return out({error:"ورود معتبر نیست."},401);
-  const phone=u.user.phone;const {data:allowed}=await db.from("teacher_allowlist").select("phone_e164").eq("phone_e164",phone).maybeSingle();
-  if(!allowed)return out({error:"این شماره اجازه ورود به پنل معلم را ندارد."},403);
-  if(action==="whoami")return out({ok:true,phone});
+  const {data:u,error:ue}=await db.auth.getUser(auth);if(ue||!u.user?.email)return out({error:"ورود معتبر نیست."},401);
+  const email=u.user.email.toLowerCase();const {data:allowed}=await db.from("teacher_allowlist").select("email").eq("email",email).maybeSingle();
+  if(!allowed)return out({error:"این ایمیل اجازه ورود به پنل معلم را ندارد."},403);
+  if(action==="whoami")return out({ok:true,email});
   if(action==="create"){
    const start=new Date(b.starts_at),normal=new Date(b.normal_until),close=new Date(b.closes_at);
    if(![start,normal,close].every(x=>Number.isFinite(x.getTime()))||!(start<normal&&normal<close))return out({error:"زمان‌های جلسه درست نیست."},400);
    const token=crypto.randomUUID()+crypto.randomUUID().replaceAll("-","");
-   const {data,error}=await db.from("attendance_sessions").insert({owner_email:phone,title:String(b.title||""),school_name:String(b.school_name||""),class_name:String(b.class_name||""),subject_name:String(b.subject_name||""),starts_at:start.toISOString(),normal_until:normal.toISOString(),closes_at:close.toISOString(),link_token_hash:await hash(token)}).select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at,created_at").single();
+   const {data,error}=await db.from("attendance_sessions").insert({owner_email:email,title:String(b.title||""),school_name:String(b.school_name||""),class_name:String(b.class_name||""),subject_name:String(b.subject_name||""),starts_at:start.toISOString(),normal_until:normal.toISOString(),closes_at:close.toISOString(),link_token_hash:await hash(token)}).select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at,created_at").single();
    if(error)throw error;return out({session:data,token});
   }
   if(action==="sessions"){
-   const {data,error}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at,created_at").eq("owner_email",phone).order("created_at",{ascending:false});if(error)throw error;return out({sessions:data});
+   const {data,error}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at,created_at").eq("owner_email",email).order("created_at",{ascending:false});if(error)throw error;return out({sessions:data});
   }
   if(action==="roster"){
    const {data:s}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at").eq("id",b.session_id).eq("owner_email",phone).maybeSingle();if(!s)return out({error:"جلسه پیدا نشد."},404);
