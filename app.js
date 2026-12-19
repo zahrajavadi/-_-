@@ -30,8 +30,8 @@
   function jalaliDateTimeToIso(dateText,timeText){
     const digits={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
     const clean=String(dateText||"").replace(/[۰-۹٠-٩]/g,c=>digits[c]).trim();
-    const m=clean.match(/^(\\d{4})[\\/-](\\d{1,2})[\\/-](\\d{1,2})$/);
-    const t=String(timeText||"").match(/^(\\d{2}):(\\d{2})$/);
+    const m=clean.match(/^(\d{4})[\\/-](\d{1,2})[\\/-](\d{1,2})$/);
+    const t=String(timeText||"").match(/^(\d{2}):(\d{2})$/);
     if(!m||!t)throw new Error("تاریخ شمسی یا ساعت را به‌درستی وارد کنید.");
     const jy=+m[1],jm=+m[2],jd=+m[3],hh=+t[1],mm=+t[2];
     if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30)||hh>23||mm>59)throw new Error("تاریخ یا ساعت واردشده معتبر نیست.");
