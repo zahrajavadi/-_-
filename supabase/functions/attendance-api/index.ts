@@ -38,7 +38,7 @@ Deno.serve(async(req)=>{
    const {data,error}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at,created_at").eq("owner_email",email).order("created_at",{ascending:false});if(error)throw error;return out({sessions:data});
   }
   if(action==="roster"){
-   const {data:s}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at").eq("id",b.session_id).eq("owner_email",phone).maybeSingle();if(!s)return out({error:"جلسه پیدا نشد."},404);
+   const {data:s}=await db.from("attendance_sessions").select("id,title,school_name,class_name,subject_name,starts_at,normal_until,closes_at").eq("id",b.session_id).eq("owner_email",email).maybeSingle();if(!s)return out({error:"جلسه پیدا نشد."},404);
    const {data,error}=await db.from("attendance_records").select("first_name,last_name,status,checked_in_at").eq("session_id",s.id).order("checked_in_at");if(error)throw error;return out({session:s,records:data});
   }
   return out({error:"درخواست ناشناخته است."},400);
