@@ -16,8 +16,19 @@
   };
   const api = async (body) => {
     const {data:{session}} = await sb.auth.getSession();
-    const res = await fetch(cfg.supabaseUrl+"/functions/v1/attendance-api",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,...(session?{Authorization:"Bearer "+session.access_token}:{})},body:JSON.stringify(body)});
-    const data = await res.json(); if(!res.ok) throw new Error(data.error||"خطا در ارتباط با سرور"); return data;
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),20000);
+    try {
+      const res = await fetch(cfg.supabaseUrl+"/functions/v1/attendance-api",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,...(session?{Authorization:"Bearer "+session.access_token}:{})},body:JSON.stringify(body),signal:controller.signal});
+      const raw = await res.text();
+      let data={}; try { data=raw?JSON.parse(raw):{}; } catch { throw new Error("پاسخ سرور قابل خواندن نیست."); }
+      if(!res.ok) throw new Error(data.error||"خطا در ارتباط با سرور ("+res.status+")");
+      return data;
+    } catch (x) {
+      if(x?.name==="AbortError") throw new Error("پاسخی از سرور دریافت نشد. ممکن است ثبت انجام شده باشد؛ قبل از تلاش دوباره، از معلم بخواهید گزارش جلسه را بررسی کند.");
+      if(x instanceof TypeError) throw new Error("ارتباط با سرور برقرار نشد. اینترنت گوشی را بررسی کنید و از معلم بخواهید وضعیت ثبت را بررسی کند.");
+      throw x;
+    } finally { clearTimeout(timer); }
   };
   const token = new URLSearchParams(location.search).get("s");
   if(token){ show("studentView"); $("#studentSession").textContent="اطلاعات را برای همین جلسه وارد کنید."; }
@@ -26,7 +37,7 @@
   $("#passwordForm").onsubmit=async e=>{e.preventDefault();msg($("#loginMsg"),"در حال بررسی رمز عبور…");try{const email=$("#adminEmail").value.trim();const password=$("#adminPassword").value;const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await api({action:"whoami"});show("adminView");await loadSessions();}catch(x){await sb.auth.signOut();const detail=String(x?.message||"خطای نامشخص");msg($("#loginMsg"),"ورود انجام نشد: "+detail,true);}};
   $("#logoutBtn").onclick=async()=>{await sb.auth.signOut();show("homeView");};
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["create","sessions","report"].forEach(t=>$("#"+t+"Tab").classList.toggle("hidden",t!==b.dataset.tab));if(b.dataset.tab==="sessions")loadSessions();});
-  $("#attendanceForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const data=Object.fromEntries(f.entries());msg($("#studentMsg"),"در حال ثبت حضور…");try{const r=await api({action:"submit",token,...data});msg($("#studentMsg"),r.status==="late"?"حضور شما با وضعیت تأخیر ثبت شد.":"حضور شما با موفقیت ثبت شد.");e.target.reset();}catch(x){msg($("#studentMsg"),x.message,true);}};
+  $("#attendanceForm").onsubmit=async e=>{e.preventDefault();const form=e.target,button=form.querySelector('button[type="submit"]'),f=new FormData(form),data=Object.fromEntries(f.entries());button.disabled=true;button.textContent="در حال ثبت…";msg($("#studentMsg"),"در حال ارسال اطلاعات…");try{const r=await api({action:"submit",token,...data});msg($("#studentMsg"),r.status==="late"?"حضور شما با وضعیت تأخیر ثبت شد.":"حضور شما با موفقیت ثبت شد.");form.reset();}catch(x){msg($("#studentMsg"),x.message,true);}finally{button.disabled=false;button.textContent="ثبت حضور";}};
   function jalaliDateTimeToIso(dateText,timeText){
     const digits={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
     const clean=String(dateText||"").replace(/[۰-۹٠-٩]/g,c=>digits[c]).trim();
