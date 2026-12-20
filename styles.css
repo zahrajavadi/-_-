@@ -6,3 +6,24 @@
 .teacher-summary{margin:18px 0;padding:16px;border:1px solid #dcece4;border-radius:18px;background:linear-gradient(145deg,#fbfefc,#f0f8f3)}
 .teacher-summary h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;color:#164d3e}
 .date-chip{font-size:12px;padding:6px 11px;border-radius:20px;background:#e0f3e9;color:#176b58}
+
+/* Refined administrative evaluation controls */
+.evaluation-section{margin:20px 0 8px;padding:20px;border:1px solid #d5e9df;border-radius:22px;background:linear-gradient(145deg,#fbfefc 0%,#f0f8f3 100%);box-shadow:inset 0 1px #fff,0 9px 24px rgba(8,78,59,.055)}
+.evaluation-heading{display:flex;align-items:center;gap:13px;margin:0 0 17px;padding-bottom:13px;border-bottom:1px solid #dcece3}
+.evaluation-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#0b8069,#16a383);color:#fff;font-size:23px;box-shadow:0 7px 15px #087f6830}
+.evaluation-heading h2{margin:0;padding:0;border:0;font-size:18px;color:#0b5b4b}
+.evaluation-heading p{margin:5px 0 0;color:#718b82;font-size:12px;line-height:1.8}
+.evaluation-section>label{margin:13px 0;padding:13px 14px;border:1px solid #e0ece5;border-radius:15px;background:#fff;box-shadow:0 3px 10px #174c3508}
+.evaluation-section select{appearance:none;padding-left:42px;background-image:linear-gradient(45deg,transparent 50%,#39816d 50%),linear-gradient(135deg,#39816d 50%,transparent 50%);background-position:18px 50%,24px 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.evaluation-section .question{margin:12px 0;padding:15px;border:1px solid #e0ece5;border-radius:16px;background:#fff;box-shadow:0 3px 10px #174c3508}
+.evaluation-section .question>b{display:flex;align-items:center;gap:9px;color:#234e42;font-size:13px}
+.evaluation-section .question>b:before{content:"✓";display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#e4f5ec;color:#118266;font-weight:900}
+.evaluation-section .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.evaluation-section .choices label{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:9px 12px;border:1px solid #dceae2;border-radius:12px;background:linear-gradient(145deg,#fbfefc,#f3f8f5);color:#46685b;font-weight:800;cursor:pointer;transition:.18s ease}
+.evaluation-section .choices label:has(input:checked){border-color:#159878;background:linear-gradient(135deg,#e1f7ed,#d1f0e2);color:#08634e;box-shadow:0 4px 12px #1598781c}
+.evaluation-section .choices label:has(input[value="false"]:checked){border-color:#d89b8c;background:linear-gradient(135deg,#fff3ef,#fce7e1);color:#a14d3c;box-shadow:0 4px 12px #bd66501a}
+.evaluation-section .choices input{width:17px;height:17px;margin:0;accent-color:#07856b}
+.evaluation-section .percent-input{display:flex;align-items:center;gap:8px}
+.evaluation-section .percent-input input{font-size:18px;font-weight:900;text-align:center;color:#08765e}
+.evaluation-section .percent-input span{display:grid;place-items:center;min-width:45px;height:45px;border-radius:12px;background:#e3f4eb;color:#08765e;font-weight:900}
+@media(max-width:600px){.evaluation-section{padding:14px;border-radius:18px}.evaluation-heading{gap:10px}.evaluation-icon{flex-basis:40px;height:40px}.evaluation-section .question{padding:12px}.evaluation-section .choices{gap:8px}.evaluation-section .choices label{padding:8px 6px;font-size:12px}}
