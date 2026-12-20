@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./config.js"></script><script defer src="./app.js?v=atlas-16"></script>
+<script src="./config.js"></script><script defer src="./app.js?v=atlas-17"></script>
 </head>
 <body>
 <header><div class="brand">کارتابل رصد و پایش آموزش و پرورش تنکابن</div><div class="sub">اطلس دانش‌آموزی مجازی</div></header>
@@ -26,7 +26,7 @@
   </div>
   <h2>بستر برگزاری کلاس</h2><p class="hint">یک یا چند گزینه را انتخاب کنید.</p>
   <div id="platforms" class="tiles">
-   <button type="button" class="tile" data-platform="شاد"><img class="platform-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Shad_logo.png" alt="" loading="lazy"><span class="platform-name">شاد</span></button>
+   <button type="button" class="tile" data-platform="شاد"><img class="platform-logo" src="https://vc.shad.ir/logo.svg" alt="" loading="lazy"><span class="platform-name">شاد</span></button>
    <button type="button" class="tile" data-platform="سروش"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=splus.ir&amp;sz=96" alt="" loading="lazy"><span class="platform-name">سروش</span></button>
    <button type="button" class="tile" data-platform="روبیکا"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=rubika.ir&amp;sz=96" alt="" loading="lazy"><span class="platform-name">روبیکا</span></button>
    <button type="button" class="tile" data-platform="اسکای‌روم"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=skyroom.online&amp;sz=96" alt="" loading="lazy"><span class="platform-name">اسکای‌روم</span></button>
@@ -48,7 +48,7 @@
    <label>دبیران غایب<input type="number" min="0" name="teachers_absent" inputmode="numeric"></label>
   </div>
   <div class="question"><b>آیا دبیران در ساعت مقرر در کلاس حضور داشتند؟</b><div class="choices"><label><input type="radio" name="teachers_on_time" value="true"> بله</label><label><input type="radio" name="teachers_on_time" value="false"> خیر</label></div></div>
-  <h2>ارزیابی کیفیت آموزش</h2>
+  <section class="evaluation-section"><div class="evaluation-heading"><span class="evaluation-icon">✦</span><div><h2>ارزیابی کیفیت آموزش</h2><p>شاخص‌های روزانه کیفیت و میزان مشارکت دانش‌آموزان</p></div></div>
   <label>وضعیت کلی کیفیت کلاس‌ها<select name="quality"><option value="">انتخاب کنید</option><option>مطلوب</option><option>نسبتاً مطلوب</option><option>متوسط</option><option>نامطلوب</option></select></label>
   <div class="question"><b>آیا حضور و غیاب دانش‌آموزان انجام شده است؟</b><div class="choices"><label><input type="radio" name="student_attendance_done" value="true"> بله</label><label><input type="radio" name="student_attendance_done" value="false"> خیر</label></div></div>
   <label>میزان حضور دانش‌آموزان چند درصد است؟<div class="percent-input"><input type="number" name="student_attendance_percentage" min="0" max="100" step="0.01" inputmode="decimal" placeholder="مثلاً ۸۵"><span>%</span></div></label>
@@ -57,6 +57,7 @@
   <div class="question"><b>آیا امکان تعامل دبیر و دانش‌آموز وجود داشت؟</b><div class="choices"><label><input type="radio" name="interaction_possible" value="true"> بله</label><label><input type="radio" name="interaction_possible" value="false"> خیر</label></div></div>
   <div class="question"><b>آیا اختلال اینترنت یا بستر آموزشی وجود داشت؟</b><div class="choices"><label><input type="radio" name="technical_issues" value="true"> بله</label><label><input type="radio" name="technical_issues" value="false"> خیر</label></div></div>
   <label>توضیحات و موارد خاص<textarea name="notes" rows="4" maxlength="3000" placeholder="در صورت نیاز توضیحات تکمیلی را بنویسید."></textarea></label>
+  </section>
   <button class="primary" type="submit" id="submitReport">ثبت گزارش روزانه</button>
  </form>
  <p id="managerMsg" class="message" aria-live="polite"></p>
