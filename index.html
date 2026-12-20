@@ -67,7 +67,7 @@
 </section>
 <section id="loginView" class="panel hidden">
  <h1>ورود مدیر سامانه اطلس</h1><p class="muted">ورود اختصاصی پنل مرکزی</p>
- <form id="loginForm"><label>ایمیل<input id="email" type="email" value="mooghadam97@gmail.com" required autocomplete="username"></label><label>رمز عبور<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">ورود به پنل مرکزی</button></form>
+ <form id="loginForm"><label>ایمیل<input id="email" type="email" value="mooghadam97@gmail.com" required autocomplete="username"></label><label>رمز عبور<div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button type="button" id="togglePassword" class="password-toggle" aria-pressed="false">نمایش رمز</button></div></label><button class="primary" id="loginSubmit">ورود به پنل مدیریت</button><button type="button" id="backToTracks" class="light">بازگشت به انتخاب مقطع</button></form>
  <p id="loginMsg" class="message"></p>
 </section>
 <section id="adminView" class="hidden">
