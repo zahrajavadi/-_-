@@ -75,3 +75,10 @@
 .portal-button small{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 14px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18;color:#fff;font-size:12px}
 .portal-button small b{font-size:16px}
 @media(max-width:600px){.site-banner{min-height:138px;padding:23px 15px}.site-banner:before{inset:8px}.banner-caption{font-size:21px}.banner-line{font-size:14px}#homeView{padding:17px 14px 20px}.portal-heading-box{padding:18px 12px}.portal-heading-calligraphy{font-size:29px;line-height:1.9}.portal-instruction{font-size:12px}.portal-button{min-height:165px}}
+
+/* Use the exact approved launcher artwork as the homepage masthead */
+.site-banner.exact-artwork{min-height:0;padding:10px 12px;background:#f8fbf9;border-bottom:4px solid #c9a45f;display:flex;justify-content:center;align-items:center}
+.site-banner.exact-artwork:before,.site-banner.exact-artwork:after{display:none}
+.site-banner-image{display:block;width:min(100%,520px);height:auto;max-height:210px;object-fit:contain;margin:0 auto}
+.portal-subtitle{margin:2px auto 0;color:#41675a;font-size:clamp(13px,2.4vw,17px);font-weight:800;line-height:2}
+@media(max-width:600px){.site-banner.exact-artwork{padding:7px 8px}.site-banner-image{width:min(100%,420px);max-height:170px}.portal-subtitle{font-size:13px}}
