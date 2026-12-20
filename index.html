@@ -1,60 +1,91 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#153b35"><title>حضور و غیاب هوشمند</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
-  <script src="./config.js"></script>
-  <script defer src="./app.js?v=20261220-8"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153b35"><title>اطلس رصد و پایش آموزش مجازی مدارس شهرستان تنکابن</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="./config.js"></script><script defer src="./app.js?v=atlas-1"></script>
 </head>
 <body>
-<header><div class="brand">حضور و غیاب هوشمند</div><div class="sub">ثبت سریع حضور کلاس، بدون نصب برنامه</div></header>
+<header><div class="brand">اطلس رصد و پایش آموزش مجازی</div><div class="sub">مدارس شهرستان تنکابن</div></header>
 <main>
-  <section id="studentView" class="panel hidden">
-    <h1>ثبت حضور دانش‌آموز</h1><p id="studentSession" class="muted">لطفاً اطلاعات خود را وارد کنید.</p>
-    <form id="attendanceForm">
-      <label>نام<input name="first_name" autocomplete="given-name" required minlength="2"></label>
-      <label>نام خانوادگی<input name="last_name" autocomplete="family-name" required minlength="2"></label>
-      <label>شماره موبایل<input name="phone" inputmode="tel" placeholder="09xxxxxxxxx" required></label>
-      <label>کد ملی<input name="national_id" inputmode="numeric" maxlength="10" required></label>
-      <button class="primary" type="submit">ثبت حضور</button>
-    </form><p id="studentMsg" class="message" aria-live="polite"></p>
-  </section>
-
-  <section id="loginView" class="panel hidden">
-    <h1>ورود معلم</h1><p class="muted">ورود با ایمیل و رمز عبور؛ بدون پیامک</p>
-    <form id="passwordForm"><label>ایمیل مدیر<input id="adminEmail" type="email" value="mooghadam97@gmail.com" autocomplete="username" required></label><label>رمز عبور<input id="adminPassword" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary">ورود به پنل</button></form>
-    <p id="loginMsg" class="message" aria-live="polite"></p>
-  </section>
-
-  <section id="adminView" class="hidden">
-    <nav class="iconnav" aria-label="منوی مدیریت">
-      <button data-tab="create" title="جلسه جدید">＋</button><button data-tab="sessions" title="جلسه‌ها">▤</button><button data-tab="report" title="گزارش">▥</button><button id="logoutBtn" title="خروج">⇥</button>
-    </nav>
-    <section id="createTab" class="panel">
-      <h1>ساخت جلسه جدید</h1>
-      <form id="sessionForm">
-        <label>عنوان جلسه<input name="title" placeholder="مثلاً جلسه هفتم"></label>
-        <label>نام مدرسه<input name="school_name"></label>
-        <label>کلاس<input name="class_name" required></label>
-        <label>درس<input name="subject_name"></label>
-        <div class="grid2">
-          <label>تاریخ شروع حضور (شمسی)<div class="jalali-picker"><input type="text" name="starts_display" placeholder="برای انتخاب، لمس کنید" readonly required data-calendar="starts"><input type="hidden" name="starts_day"><input type="hidden" name="starts_month"><input type="hidden" name="starts_year"><button type="button" class="calendar-toggle" data-calendar="starts">📅 بازکردن تقویم</button><div class="jalali-calendar hidden" id="cal-starts"></div></div></label>
-          <label>ساعت شروع حضور<input class="time-native" type="time" name="starts_time" required step="60" aria-label="ساعت شروع حضور"></label>
-          <label>تاریخ پایان حضور عادی (شمسی)<div class="jalali-picker"><input type="text" name="normal_display" placeholder="برای انتخاب، لمس کنید" readonly required data-calendar="normal"><input type="hidden" name="normal_day"><input type="hidden" name="normal_month"><input type="hidden" name="normal_year"><button type="button" class="calendar-toggle" data-calendar="normal">📅 بازکردن تقویم</button><div class="jalali-calendar hidden" id="cal-normal"></div></div></label>
-          <label>ساعت پایان حضور عادی<input class="time-native" type="time" name="normal_time" required step="60" aria-label="ساعت پایان حضور عادی"></label>
-          <label>تاریخ بسته‌شدن لینک (شمسی)<div class="jalali-picker"><input type="text" name="closes_display" placeholder="برای انتخاب، لمس کنید" readonly required data-calendar="closes"><input type="hidden" name="closes_day"><input type="hidden" name="closes_month"><input type="hidden" name="closes_year"><button type="button" class="calendar-toggle" data-calendar="closes">📅 بازکردن تقویم</button><div class="jalali-calendar hidden" id="cal-closes"></div></div></label>
-          <label>ساعت بسته‌شدن لینک<input class="time-native" type="time" name="closes_time" required step="60" aria-label="ساعت بسته‌شدن لینک"></label>
-        </div>
-        <button class="primary">ایجاد لینک حضور</button>
-      </form><div id="newLink" class="message"></div>
-    </section>
-    <section id="sessionsTab" class="panel hidden"><h1>جلسه‌های قبلی</h1><div id="sessionsList"></div></section>
-    <section id="reportTab" class="panel hidden"><h1>گزارش حضور</h1><div id="reportContent" class="muted">از فهرست جلسه‌ها یک جلسه را انتخاب کنید.</div></section>
-    <p id="adminMsg" class="message"></p>
-  </section>
-  <section id="homeView" class="panel"><h1>سامانه حضور و غیاب</h1><p class="muted">برای ورود به پنل مدیریت، دکمه زیر را بزنید.</p><button id="openLogin" class="primary">ورود معلم</button></section>
+<section id="managerView" class="panel hidden">
+ <div class="topline"><span class="tag">فرم مدیر مدرسه</span><span id="reportDateLabel" class="muted"></span></div>
+ <h1>گزارش روزانه آموزش مجازی</h1>
+ <p class="muted">لطفاً اطلاعات مدرسه و وضعیت برگزاری کلاس‌ها را تکمیل کنید. این فرم برای ثبت یک گزارش تجمیعی از مدرسه است.</p>
+ <form id="managerForm">
+  <h2>مشخصات مدرسه</h2>
+  <label>نام مدرسه<input name="school_name" required maxlength="200" placeholder="نام کامل مدرسه"></label>
+  <label>نام و نام خانوادگی مدیر<input name="manager_name" required maxlength="150" placeholder="نام مدیر مدرسه"></label>
+  <label>شماره تماس مدیر<input name="manager_phone" required inputmode="tel" maxlength="40" placeholder="شماره تماس"></label>
+  <div class="grid2">
+   <label>ساعت شروع کلاس<input type="time" name="class_start_time"></label>
+   <label>ساعت پایان کلاس<input type="time" name="class_end_time"></label>
+  </div>
+  <h2>بستر برگزاری کلاس</h2><p class="hint">یک یا چند گزینه را انتخاب کنید.</p>
+  <div id="platforms" class="tiles">
+   <button type="button" class="tile" data-platform="شاد"><span>☀️</span>شاد</button>
+   <button type="button" class="tile" data-platform="سروش"><span>💬</span>سروش</button>
+   <button type="button" class="tile" data-platform="روبیکا"><span>🟣</span>روبیکا</button>
+   <button type="button" class="tile" data-platform="اسکای‌روم"><span>🎥</span>اسکای‌روم</button>
+   <button type="button" class="tile" data-platform="بله"><span>🟢</span>بله</button>
+   <button type="button" class="tile" data-platform="گوگل میت"><span>📹</span>گوگل میت</button>
+   <button type="button" class="tile" data-platform="ایتا"><span>✉️</span>ایتا</button>
+   <button type="button" class="tile" data-platform="سایر"><span>➕</span>سایر</button>
+   <button type="button" class="tile noaccess" data-platform="فاقد دسترسی"><span>🚫</span>فاقد دسترسی</button>
+  </div>
+  <h2>آمار دانش‌آموزان</h2><p class="hint">پایه‌های موردنظر را انتخاب کنید؛ برای هر پایه آمار جداگانه وارد می‌شود.</p>
+  <div class="tiles grades">
+   <button type="button" class="tile grade-tile" data-grade="10"><span>۱۰</span>پایه دهم</button>
+   <button type="button" class="tile grade-tile" data-grade="11"><span>۱۱</span>پایه یازدهم</button>
+   <button type="button" class="tile grade-tile" data-grade="12"><span>۱۲</span>پایه دوازدهم</button>
+  </div>
+  <div id="gradeFields"></div>
+  <h2>آمار دبیران</h2>
+  <div class="grid3">
+   <label>تعداد کل دبیران<input type="number" min="0" name="teachers_total" inputmode="numeric"></label>
+   <label>دبیران حاضر<input type="number" min="0" name="teachers_present" inputmode="numeric"></label>
+   <label>دبیران غایب<input type="number" min="0" name="teachers_absent" inputmode="numeric"></label>
+  </div>
+  <div class="question"><b>آیا دبیران در ساعت مقرر در کلاس حضور داشتند؟</b><div class="choices"><label><input type="radio" name="teachers_on_time" value="true"> بله</label><label><input type="radio" name="teachers_on_time" value="false"> خیر</label></div></div>
+  <h2>ارزیابی کیفیت آموزش</h2>
+  <label>وضعیت کلی کیفیت کلاس‌ها<select name="quality"><option value="">انتخاب کنید</option><option>مطلوب</option><option>نسبتاً مطلوب</option><option>متوسط</option><option>نامطلوب</option></select></label>
+  <div class="question"><b>آیا کلاس طبق برنامه برگزار شد؟</b><div class="choices"><label><input type="radio" name="class_as_scheduled" value="true"> بله</label><label><input type="radio" name="class_as_scheduled" value="false"> خیر</label></div></div>
+  <div class="question"><b>آیا محتوای آموزشی ارائه شد؟</b><div class="choices"><label><input type="radio" name="content_delivered" value="true"> بله</label><label><input type="radio" name="content_delivered" value="false"> خیر</label></div></div>
+  <div class="question"><b>آیا امکان تعامل دبیر و دانش‌آموز وجود داشت؟</b><div class="choices"><label><input type="radio" name="interaction_possible" value="true"> بله</label><label><input type="radio" name="interaction_possible" value="false"> خیر</label></div></div>
+  <div class="question"><b>آیا اختلال اینترنت یا بستر آموزشی وجود داشت؟</b><div class="choices"><label><input type="radio" name="technical_issues" value="true"> بله</label><label><input type="radio" name="technical_issues" value="false"> خیر</label></div></div>
+  <label>توضیحات و موارد خاص<textarea name="notes" rows="4" maxlength="3000" placeholder="در صورت نیاز توضیحات تکمیلی را بنویسید."></textarea></label>
+  <button class="primary" type="submit" id="submitReport">ثبت گزارش روزانه</button>
+ </form>
+ <p id="managerMsg" class="message" aria-live="polite"></p>
+</section>
+<section id="loginView" class="panel hidden">
+ <h1>ورود مدیر سامانه اطلس</h1><p class="muted">ورود اختصاصی پنل مرکزی</p>
+ <form id="loginForm"><label>ایمیل<input id="email" type="email" value="mooghadam97@gmail.com" required autocomplete="username"></label><label>رمز عبور<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">ورود به پنل مرکزی</button></form>
+ <p id="loginMsg" class="message"></p>
+</section>
+<section id="adminView" class="hidden">
+ <div class="adminbar"><div><h1>پنل مرکزی اطلس</h1><p class="muted">تجمیع گزارش مدارس شهرستان تنکابن</p></div><button id="logout" class="light">خروج</button></div>
+ <section class="panel">
+  <h2>ساخت لینک گزارش روزانه مدیران</h2>
+  <div class="grid2"><label>تاریخ گزارش<input id="linkDate" type="date"></label><div class="action-wrap"><button id="generateLink" class="primary">ساخت لینک مدیران</button></div></div>
+  <div id="generatedLink" class="message"></div>
+ </section>
+ <section class="panel">
+  <div class="adminbar"><div><h2>گزارش‌های ثبت‌شده</h2><p class="muted">گزارش‌های همه مدارس در یک پنل</p></div><button id="refresh" class="light">به‌روزرسانی</button></div>
+  <div class="grid2"><label>فیلتر تاریخ<input id="filterDate" type="date"></label><div class="action-wrap"><button id="exportExcel" class="primary">خروجی اکسل</button></div></div>
+  <div id="summaryCards" class="stats"></div>
+  <div id="gradeSummary"></div>
+  <div id="reportsTable" class="table-wrap"></div>
+ </section>
+ <section class="panel"><h2>لینک‌های ساخته‌شده</h2><div id="linksList"></div></section>
+ <p id="adminMsg" class="message"></p>
+</section>
+<section id="homeView" class="panel">
+ <h1>سامانه اطلس آموزش مجازی</h1><p class="muted">سامانه رصد و پایش آموزش مجازی مدارس شهرستان تنکابن</p><button id="openLogin" class="primary">ورود به پنل مرکزی</button>
+</section>
 </main>
-<footer>سامانه مستقل حضور و غیاب هوشمند<br><span>تهیه و تنظیم امیرعلی بیگلری مقدم</span></footer>
+<footer>اطلس رصد و پایش آموزش مجازی مدارس شهرستان تنکابن</footer>
 </body></html>
