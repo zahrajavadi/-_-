@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./config.js"></script><script defer src="./app.js?v=atlas-15"></script>
+<script src="./config.js"></script><script defer src="./app.js?v=atlas-16"></script>
 </head>
 <body>
 <header><div class="brand">کارتابل رصد و پایش آموزش و پرورش تنکابن</div><div class="sub">اطلس دانش‌آموزی مجازی</div></header>
@@ -50,6 +50,8 @@
   <div class="question"><b>آیا دبیران در ساعت مقرر در کلاس حضور داشتند؟</b><div class="choices"><label><input type="radio" name="teachers_on_time" value="true"> بله</label><label><input type="radio" name="teachers_on_time" value="false"> خیر</label></div></div>
   <h2>ارزیابی کیفیت آموزش</h2>
   <label>وضعیت کلی کیفیت کلاس‌ها<select name="quality"><option value="">انتخاب کنید</option><option>مطلوب</option><option>نسبتاً مطلوب</option><option>متوسط</option><option>نامطلوب</option></select></label>
+  <div class="question"><b>آیا حضور و غیاب دانش‌آموزان انجام شده است؟</b><div class="choices"><label><input type="radio" name="student_attendance_done" value="true"> بله</label><label><input type="radio" name="student_attendance_done" value="false"> خیر</label></div></div>
+  <label>میزان حضور دانش‌آموزان چند درصد است؟<div class="percent-input"><input type="number" name="student_attendance_percentage" min="0" max="100" step="0.01" inputmode="decimal" placeholder="مثلاً ۸۵"><span>%</span></div></label>
   <div class="question"><b>آیا کلاس طبق برنامه برگزار شد؟</b><div class="choices"><label><input type="radio" name="class_as_scheduled" value="true"> بله</label><label><input type="radio" name="class_as_scheduled" value="false"> خیر</label></div></div>
   <div class="question"><b>آیا محتوای آموزشی ارائه شد؟</b><div class="choices"><label><input type="radio" name="content_delivered" value="true"> بله</label><label><input type="radio" name="content_delivered" value="false"> خیر</label></div></div>
   <div class="question"><b>آیا امکان تعامل دبیر و دانش‌آموز وجود داشت؟</b><div class="choices"><label><input type="radio" name="interaction_possible" value="true"> بله</label><label><input type="radio" name="interaction_possible" value="false"> خیر</label></div></div>
