@@ -28,6 +28,38 @@
  const bool=v=>v===""?null:v==="true";
  $("#managerForm").onsubmit=async e=>{e.preventDefault();const btn=$("#submitReport"),fd=new FormData(e.target),v=Object.fromEntries(fd.entries());const grades=all("#gradeFields [data-g]").reduce((a,x)=>{let g=a.find(z=>z.grade===x.dataset.g);if(!g){g={grade:x.dataset.g,total:null,present:null,absent:null,no_access:null};a.push(g);}g[x.dataset.k]=x.value===""?null:Number(x.value);return a;},[]);const body={action:"submit_report",token:managerToken,track:managerTrack,school_name:v.school_name,manager_name:v.manager_name,manager_phone:v.manager_phone,class_start_time:v.class_start_time,class_end_time:v.class_end_time,platforms:all("[data-platform].selected").map(x=>x.dataset.platform),grades,teachers_total:v.teachers_total,teachers_present:v.teachers_present,teachers_absent:v.teachers_absent,teachers_on_time:bool(v.teachers_on_time),student_attendance_done:bool(v.student_attendance_done),student_attendance_percentage:v.student_attendance_percentage===""?null:Number(v.student_attendance_percentage),quality:v.quality,class_as_scheduled:bool(v.class_as_scheduled),content_delivered:bool(v.content_delivered),interaction_possible:bool(v.interaction_possible),technical_issues:bool(v.technical_issues),notes:v.notes};btn.disabled=true;btn.textContent="در حال ثبت…";say($("#managerMsg"),"در حال ارسال گزارش…");try{const r=await api(body);$("#managerForm").reset();all(".selected").forEach(x=>x.classList.remove("selected"));$("#gradeFields").innerHTML="";say($("#managerMsg"),"گزارش مدرسه «"+r.report.school_name+"» با موفقیت ثبت شد. زمان ثبت: "+dt(r.report.submitted_at));}catch(x){say($("#managerMsg"),x.message,true);}finally{btn.disabled=false;btn.textContent="ثبت گزارش روزانه";}};
  function updateDateLabels(){try{$("#linkDateFa").textContent=$("#linkDate").value?"تاریخ شمسی":"تاریخ را وارد کنید";if($("#linkDate").value)jalaliToISO($("#linkDate").value);}catch(x){$("#linkDateFa").textContent=x.message;}try{$("#filterDateFa").textContent=$("#filterDate").value?"تاریخ شمسی":"تاریخ را وارد کنید";if($("#filterDate").value)jalaliToISO($("#filterDate").value);}catch(x){$("#filterDateFa").textContent=x.message;}}
+ let latestDiagnostics="";
+ $("#runDiagnostics").onclick=async()=>{
+  const btn=$("#runDiagnostics"),status=$("#diagnosticStatus"),output=$("#diagnosticOutput");
+  btn.disabled=true;btn.textContent="در حال بررسی…";status.textContent="در حال آزمایش ارتباط و سرویس‌های سامانه…";
+  const report={title:"گزارش فنی اطلس دانش‌آموزی مجازی",generated_at:new Date().toISOString(),track:adminTrack==="first"?"متوسطه اول":"متوسطه دوم",client:{online:navigator.onLine,user_agent:navigator.userAgent,page_url:location.href,local_time:new Date().toString(),xlsx_library:typeof XLSX!=="undefined"?"loaded":"not_loaded",local_storage:(()=>{try{localStorage.setItem("__atlas_diag","1");localStorage.removeItem("__atlas_diag");return "available";}catch(e){return "unavailable";}})()},checks:[],server:null};
+  report.checks.push({name:"وضعیت اتصال دستگاه",ok:navigator.onLine,detail:navigator.onLine?"مرورگر اتصال شبکه را فعال گزارش می‌کند.":"مرورگر اتصال شبکه ندارد."});
+  report.checks.push({name:"کتابخانه خروجی اکسل",ok:typeof XLSX!=="undefined",detail:typeof XLSX!=="undefined"?"کتابخانه اکسل بارگذاری شده است.":"کتابخانه اکسل در دسترس نیست."});
+  try{
+   const result=await api({action:"diagnostics"});
+   report.server=result;
+   report.checks.push({name:"اتصال به سرویس اطلس",ok:true,detail:"پاسخ سرور دریافت شد."});
+   report.checks.push({name:"اتصال پایگاه داده",ok:!!result.database?.connected,detail:result.database?.connected?"پایگاه داده پاسخ‌گو است.":(result.errors||[]).join(" | ")});
+  }catch(e){
+   report.server={reachable:false,error:e?.message||String(e)};
+   report.checks.push({name:"اتصال به سرویس اطلس",ok:false,detail:e?.message||String(e)});
+  }
+  report.summary=report.checks.every(x=>x.ok)?"بررسی‌های قابل دسترس موفق بود.":"یک یا چند مورد نیازمند بررسی است.";
+  latestDiagnostics=JSON.stringify(report,null,2);output.textContent=latestDiagnostics;
+  $("#copyDiagnostics").disabled=false;$("#downloadDiagnostics").disabled=false;
+  status.textContent=report.summary;status.style.color=report.checks.every(x=>x.ok)?"#087d67":"#b42318";
+  btn.disabled=false;btn.textContent="اجرای دوباره بررسی";
+ };
+ $("#copyDiagnostics").onclick=async()=>{
+  if(!latestDiagnostics)return;
+  try{await navigator.clipboard.writeText(latestDiagnostics);say($("#diagnosticStatus"),"گزارش فنی کپی شد؛ می‌توانید آن را اینجا برای پشتیبانی ارسال کنید.");}
+  catch(e){const area=document.createElement("textarea");area.value=latestDiagnostics;document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();say($("#diagnosticStatus"),ok?"گزارش فنی کپی شد. متن را برای پشتیبانی ارسال کنید.":"کپی خودکار ممکن نشد؛ متن گزارش را انتخاب و کپی کنید.",!ok);}
+ };
+ $("#downloadDiagnostics").onclick=()=>{
+  if(!latestDiagnostics)return;
+  const blob=new Blob([latestDiagnostics],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="Atlas-Technical-Report-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ };
  async function initAdmin(){$("#linkDate").value=jalaliText(tehranDate());$("#filterDate").value=jalaliText(tehranDate());updateDateLabels();$("#linkDate").onchange=updateDateLabels;$("#filterDate").onchange=()=>{updateDateLabels();loadReports();};await loadReports();await loadLinks();const chartRefresh=$("#atlas-chart-refresh");if(chartRefresh)chartRefresh.click();}
  $("#generateLink").onclick=async()=>{try{const r=await api({action:"generate_link",track:adminTrack,report_date:jalaliToISO($("#linkDate").value)});const url=location.origin+location.pathname+"?m="+encodeURIComponent(r.token);$("#generatedLink").innerHTML="لینک مدیران "+trackName(adminTrack)+" برای تاریخ "+faDate(r.link.report_date)+":<br><a id='managerUrl' href='"+url+"'>"+url+"</a><br><button type='button' class='light' id='copyManagerUrl'>کپی لینک</button>";$("#copyManagerUrl").onclick=async()=>{await navigator.clipboard.writeText(url);say($("#adminMsg"),"لینک کپی شد.");};await loadLinks();}catch(x){say($("#adminMsg"),x.message,true);}};
  $("#refresh").onclick=loadReports;
