@@ -76,9 +76,10 @@
 .portal-button small b{font-size:16px}
 @media(max-width:600px){.site-banner{min-height:138px;padding:23px 15px}.site-banner:before{inset:8px}.banner-caption{font-size:21px}.banner-line{font-size:14px}#homeView{padding:17px 14px 20px}.portal-heading-box{padding:18px 12px}.portal-heading-calligraphy{font-size:29px;line-height:1.9}.portal-instruction{font-size:12px}.portal-button{min-height:165px}}
 
-/* Fill the entire former green masthead area with the exact artwork */
-.site-banner.exact-artwork{width:100%;height:250px;min-height:250px;padding:0;margin:0;background:#f8fbf9;border-bottom:4px solid #c9a45f;display:block;line-height:0;overflow:hidden}
+/* Panoramic masthead: artwork fills the strip while the complete original emblem stays visible */
+.site-banner.exact-artwork{position:relative;width:100%;height:168px;min-height:168px;padding:0;margin:0;background:#073f3a;border-bottom:4px solid #c9a45f;display:flex;align-items:center;justify-content:center;line-height:normal;overflow:hidden}
 .site-banner.exact-artwork:before,.site-banner.exact-artwork:after{display:none}
-.site-banner-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;object-position:center;margin:0}
+.site-banner-backdrop{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:blur(5px) brightness(.58) saturate(.9);transform:scale(1.08);opacity:.95}
+.site-banner-image{position:relative;z-index:1;display:block;width:auto;height:156px;max-width:96%;max-height:calc(100% - 10px);object-fit:contain;object-position:center;margin:0 auto;filter:drop-shadow(0 2px 7px #001c1a66)}
 .portal-subtitle{margin:2px auto 0;color:#41675a;font-size:clamp(13px,2.4vw,17px);font-weight:800;line-height:2}
-@media(max-width:600px){.site-banner.exact-artwork{height:190px;min-height:190px;padding:0}.site-banner-image{width:100%;height:100%;max-height:none}.portal-subtitle{font-size:13px}}
+@media(max-width:600px){.site-banner.exact-artwork{height:132px;min-height:132px;padding:0}.site-banner-image{height:122px;max-height:calc(100% - 8px);max-width:96%}.site-banner-backdrop{filter:blur(4px) brightness(.58);transform:scale(1.1)}.portal-subtitle{font-size:13px}}
