@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="./config.js"></script><script defer src="./app.js?v=atlas-3"></script>
+<script src="./config.js"></script><script defer src="./app.js?v=atlas-4"></script>
 </head>
 <body>
 <header><div class="brand">اطلس رصد و پایش آموزش مجازی</div><div class="sub">مدارس شهرستان تنکابن</div></header>
@@ -70,12 +70,12 @@
  <div class="adminbar"><div><h1>پنل مرکزی اطلس</h1><p class="muted">تجمیع گزارش مدارس شهرستان تنکابن</p></div><button id="logout" class="light">خروج</button></div>
  <section class="panel">
   <h2>ساخت لینک گزارش روزانه مدیران</h2>
-  <div class="grid2"><label>تاریخ گزارش<input id="linkDate" type="date"></label><div class="action-wrap"><button id="generateLink" class="primary">ساخت لینک مدیران</button></div></div>
+  <div class="grid2"><label>تاریخ گزارش<input id="linkDate" type="date"><small id="linkDateFa" class="muted"></small></label><div class="action-wrap"><button id="generateLink" class="primary">ساخت لینک مدیران</button></div></div>
   <div id="generatedLink" class="message"></div>
  </section>
  <section class="panel">
   <div class="adminbar"><div><h2>گزارش‌های ثبت‌شده</h2><p class="muted">گزارش‌های همه مدارس در یک پنل</p></div><button id="refresh" class="light">به‌روزرسانی</button></div>
-  <div class="grid2"><label>فیلتر تاریخ<input id="filterDate" type="date"></label><div class="action-wrap"><button id="exportExcel" class="primary">خروجی اکسل</button></div></div>
+  <div class="grid2"><label>فیلتر تاریخ<input id="filterDate" type="date"><small id="filterDateFa" class="muted"></small></label><div class="action-wrap"><button id="exportExcel" class="primary">خروجی اکسل</button></div></div>
   <div id="summaryCards" class="stats"></div>
   <div id="gradeSummary"></div>
   <div id="reportsTable" class="table-wrap"></div>
