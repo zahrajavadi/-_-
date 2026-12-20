@@ -38,3 +38,10 @@
 
 .diagnostic-output{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#102c28;color:#e3fff4;border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0}
 #technicalPanel .grid2 button:disabled{opacity:.45;cursor:not-allowed}
+
+.password-wrap{display:flex;align-items:stretch;gap:8px;direction:rtl}
+.password-wrap input{flex:1;min-width:0}
+.password-toggle{white-space:nowrap;min-width:92px;border:1px solid #b7ddd0;border-radius:12px;background:#e8f6f0;color:#087d67;padding:0 12px;font-weight:700}
+#backToTracks{margin-top:8px;width:100%}
+#loginSubmit:disabled{opacity:.65}
+#loginMsg{white-space:pre-wrap;overflow-wrap:anywhere}
