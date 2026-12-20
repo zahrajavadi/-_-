@@ -85,6 +85,13 @@
   <section class="teacher-summary"><h3>آمار دبیران <span id="teacherSummaryDate" class="date-chip"></span></h3><div id="teacherSummary" class="stats"></div></section>
   <div id="reportsTable" class="table-wrap"></div>
  </section>
+ <section class="panel" id="technicalPanel">
+  <div class="adminbar"><div><h2>گزارش فنی و عیب‌یابی سامانه</h2><p class="muted">بررسی ارتباط برنامه، سرور، پایگاه داده و وضعیت سرویس‌ها</p></div><button id="runDiagnostics" class="primary">اجرای بررسی فنی</button></div>
+  <div id="diagnosticStatus" class="message">برای تهیه گزارش فنی، دکمه اجرای بررسی فنی را بزنید.</div>
+  <pre id="diagnosticOutput" class="diagnostic-output" dir="ltr">گزارش هنوز تهیه نشده است.</pre>
+  <div class="grid2"><button id="copyDiagnostics" class="light" disabled>کپی گزارش فنی</button><button id="downloadDiagnostics" class="light" disabled>ذخیره فایل گزارش</button></div>
+  <p class="hint">گزارش شامل اطلاعات فنی و شمارنده‌های کلی است و شماره تماس، نام مدیران یا اطلاعات شخصی مدارس را در بر نمی‌گیرد. در صورت بروز اختلال، متن گزارش را برای پشتیبانی ارسال کنید.</p>
+ </section>
  <section class="panel"><h2>لینک‌های ساخته‌شده</h2><div id="linksList"></div></section>
  <p id="adminMsg" class="message"></p>
 </section>
