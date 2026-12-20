@@ -27,3 +27,11 @@
 .evaluation-section .percent-input input{font-size:18px;font-weight:900;text-align:center;color:#08765e}
 .evaluation-section .percent-input span{display:grid;place-items:center;min-width:45px;height:45px;border-radius:12px;background:#e3f4eb;color:#08765e;font-weight:900}
 @media(max-width:600px){.evaluation-section{padding:14px;border-radius:18px}.evaluation-heading{gap:10px}.evaluation-icon{flex-basis:40px;height:40px}.evaluation-section .question{padding:12px}.evaluation-section .choices{gap:8px}.evaluation-section .choices label{padding:8px 6px;font-size:12px}}
+
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.portal-button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:145px;padding:22px;text-align:right;background:linear-gradient(135deg,#087d67,#13a486);border:1px solid #ffffff44;box-shadow:0 12px 25px #087d6726}
+.portal-button strong{font-size:21px}
+.portal-button span{font-size:14px;font-weight:600;color:#e4fff5}
+.portal-button small{margin-top:auto;font-size:12px;color:#d0f7e9}
+.grade-tile[hidden]{display:none!important}
+@media(max-width:600px){.portal-grid{grid-template-columns:1fr}.portal-button{min-height:118px}}
