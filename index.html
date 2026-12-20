@@ -26,15 +26,14 @@
   </div>
   <h2>بستر برگزاری کلاس</h2><p class="hint">یک یا چند گزینه را انتخاب کنید.</p>
   <div id="platforms" class="tiles">
-   <button type="button" class="tile" data-platform="شاد"><span>☀️</span>شاد</button>
-   <button type="button" class="tile" data-platform="سروش"><span>💬</span>سروش</button>
-   <button type="button" class="tile" data-platform="روبیکا"><span>🟣</span>روبیکا</button>
-   <button type="button" class="tile" data-platform="اسکای‌روم"><span>🎥</span>اسکای‌روم</button>
-   <button type="button" class="tile" data-platform="بله"><span>🟢</span>بله</button>
-   <button type="button" class="tile" data-platform="گوگل میت"><span>📹</span>گوگل میت</button>
-   <button type="button" class="tile" data-platform="ایتا"><span>✉️</span>ایتا</button>
-   <button type="button" class="tile" data-platform="سایر"><span>➕</span>سایر</button>
-  </div>
+   <button type="button" class="tile" data-platform="شاد"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=shad.ir&amp;sz=96" alt="" loading="lazy"><span class="platform-name">شاد</span></button>
+   <button type="button" class="tile" data-platform="سروش"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=splus.ir&amp;sz=96" alt="" loading="lazy"><span class="platform-name">سروش</span></button>
+   <button type="button" class="tile" data-platform="روبیکا"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=rubika.ir&amp;sz=96" alt="" loading="lazy"><span class="platform-name">روبیکا</span></button>
+   <button type="button" class="tile" data-platform="اسکای‌روم"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=skyroom.online&amp;sz=96" alt="" loading="lazy"><span class="platform-name">اسکای‌روم</span></button>
+   <button type="button" class="tile" data-platform="بله"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=bale.ai&amp;sz=96" alt="" loading="lazy"><span class="platform-name">بله</span></button>
+   <button type="button" class="tile" data-platform="گوگل میت"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=meet.google.com&amp;sz=96" alt="" loading="lazy"><span class="platform-name">گوگل میت</span></button>
+   <button type="button" class="tile" data-platform="ایتا"><img class="platform-logo" src="https://www.google.com/s2/favicons?domain=eitaa.com&amp;sz=96" alt="" loading="lazy"><span class="platform-name">ایتا</span></button>
+   <button type="button" class="tile" data-platform="سایر"><span class="other-platform">＋</span><span class="platform-name">سایر</span></button></div>
   <h2>آمار دانش‌آموزان</h2><p class="hint">پایه‌های موردنظر را انتخاب کنید؛ برای هر پایه آمار جداگانه وارد می‌شود.</p>
   <div class="tiles grades">
    <button type="button" class="tile grade-tile" data-grade="10"><span>۱۰</span>پایه دهم</button>
@@ -77,6 +76,7 @@
   <div class="grid2"><label>فیلتر تاریخ<input id="filterDate" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۹" maxlength="10" autocomplete="off"><small id="filterDateFa" class="muted"></small></label><div class="action-wrap"><button id="exportExcel" class="primary">خروجی اکسل</button></div></div>
   <div id="summaryCards" class="stats"></div>
   <div id="gradeSummary"></div>
+  <section class="teacher-summary"><h3>آمار دبیران <span id="teacherSummaryDate" class="date-chip"></span></h3><div id="teacherSummary" class="stats"></div></section>
   <div id="reportsTable" class="table-wrap"></div>
  </section>
  <section class="panel"><h2>لینک‌های ساخته‌شده</h2><div id="linksList"></div></section>
