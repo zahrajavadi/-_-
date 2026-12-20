@@ -84,7 +84,3 @@
 .banner-text-subtitle{position:relative;font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.9;color:#fff4d6;text-shadow:0 2px 10px #001c1a99;letter-spacing:0}
 @media(max-width:600px){.site-banner.text-only-banner{padding:22px 13px 20px;gap:5px}.banner-text-subtitle{font-size:18px;line-height:1.9}.banner-text-title{font-size:21px;line-height:1.8}}
 
-
-/* Make the education department subtitle clearly prominent on phones and desktop */
-.site-banner.text-only-banner .banner-text-subtitle{font-size:clamp(23px,3.8vw,30px)!important;font-weight:900;line-height:1.65;max-width:1100px;padding:0 8px;text-wrap:balance}
-@media(max-width:600px){.site-banner.text-only-banner .banner-text-subtitle{font-size:23px!important;line-height:1.65}}
