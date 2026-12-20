@@ -81,5 +81,5 @@
 .site-banner.text-only-banner:before{content:"";position:absolute;width:260px;height:260px;top:-190px;right:8%;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06;pointer-events:none}
 .site-banner.text-only-banner:after{content:"";position:absolute;width:180px;height:180px;bottom:-145px;left:8%;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
 .banner-text-title{position:relative;font-size:clamp(21px,4vw,32px);font-weight:900;line-height:1.8;color:#fff;text-shadow:0 2px 12px #001c1a70}
-.banner-text-subtitle{position:relative;font-size:clamp(15px,2.5vw,19px);font-weight:900;line-height:1.9;color:#fff4d6;text-shadow:0 2px 10px #001c1a99;letter-spacing:0}
-@media(max-width:600px){.site-banner.text-only-banner{padding:21px 13px 20px;gap:4px}.banner-text-subtitle{font-size:14px;line-height:1.8}.banner-text-title{font-size:21px;line-height:1.8}}
+.banner-text-subtitle{position:relative;font-size:clamp(20px,3.2vw,25px);font-weight:900;line-height:1.9;color:#fff4d6;text-shadow:0 2px 10px #001c1a99;letter-spacing:0}
+@media(max-width:600px){.site-banner.text-only-banner{padding:22px 13px 20px;gap:5px}.banner-text-subtitle{font-size:18px;line-height:1.9}.banner-text-title{font-size:21px;line-height:1.8}}
