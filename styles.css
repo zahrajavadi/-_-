@@ -45,3 +45,6 @@
 #backToTracks{margin-top:8px;width:100%}
 #loginSubmit:disabled{opacity:.65}
 #loginMsg{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.admin-actions button{white-space:nowrap}
